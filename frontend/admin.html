@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Creator dashboard</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="wrap">
+            <p class="eyebrow">Creator dashboard</p>
+            <h1 id="admin-title">Your form</h1>
+            <p id="admin-description" class="lede" hidden></p>
+        </div>
+    </header>
+
+    <main id="main" class="wrap">
+        <div id="loading" class="card state" role="status" aria-live="polite">
+            <p>Loading your form…</p>
+            <p id="loading-note" class="help" hidden></p>
+        </div>
+
+        <section id="fatal" class="card state" hidden role="alert" aria-labelledby="fatal-title">
+            <h2 id="fatal-title">Can't open this dashboard</h2>
+            <p id="fatal-message"></p>
+            <button type="button" id="fatal-retry" class="button button-secondary" hidden>Try again</button>
+        </section>
+
+        <section id="dashboard" hidden aria-label="Form dashboard">
+            <div class="card">
+                <div class="meta-row">
+                    <span id="status-badge" class="badge">Open</span>
+                    <p id="response-count" class="meta"></p>
+                </div>
+
+                <dl class="meta-grid">
+                    <div>
+                        <dt>Created</dt>
+                        <dd id="created-at"></dd>
+                    </div>
+                </dl>
+
+                <div class="actions">
+                    <button type="button" id="toggle-status" class="button">Close form</button>
+                    <button type="button" id="refresh" class="button button-secondary">Refresh</button>
+                </div>
+
+                <p id="admin-status" class="error-region" role="status" aria-live="polite"></p>
+            </div>
+
+            <div class="section-head">
+                <h2>Responses</h2>
+                <p class="help">Newest first. Reload with the Refresh button.</p>
+            </div>
+
+            <div id="responses" class="response-list"></div>
+
+            <p id="responses-empty" class="card state" hidden>
+                No responses yet. Share the public link to start collecting feedback.
+            </p>
+
+            <nav id="pagination" class="pagination" hidden aria-label="Response pages">
+                <button type="button" id="prev-page" class="button button-secondary">Previous</button>
+                <p id="page-info" class="meta" aria-live="polite"></p>
+                <button type="button" id="next-page" class="button button-secondary">Next</button>
+            </nav>
+        </section>
+    </main>
+
+    <script type="module" src="js/admin.js"></script>
+</body>
+</html>

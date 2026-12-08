@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Create an anonymous feedback form</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="wrap">
+            <p class="eyebrow">Anonymous feedback</p>
+            <h1>Build a feedback form</h1>
+            <p class="lede">Share one public link. Anyone can answer without an account, and you read the answers through a private admin link.</p>
+        </div>
+    </header>
+
+    <main id="main" class="wrap">
+        <form id="builder" class="card" novalidate>
+            <div class="field">
+                <label for="form-title">Form title</label>
+                <input id="form-title" name="title" type="text" maxlength="120" autocomplete="off"
+                       aria-describedby="form-title-help form-title-error">
+                <p class="help" id="form-title-help">3–120 characters. This is the first thing respondents see.</p>
+                <p class="field-error" id="form-title-error"></p>
+            </div>
+
+            <div class="field">
+                <label for="form-description">Description <span class="optional">(optional)</span></label>
+                <textarea id="form-description" name="description" rows="3" maxlength="500"
+                          aria-describedby="form-description-help form-description-error"></textarea>
+                <p class="help" id="form-description-help">Up to 500 characters. Shown above the questions.</p>
+                <p class="field-error" id="form-description-error"></p>
+            </div>
+
+            <div class="field field-narrow">
+                <label for="form-max-responses">Response limit <span class="optional">(optional)</span></label>
+                <input id="form-max-responses" name="maxResponses" type="number" min="1" max="10000" step="1"
+                       inputmode="numeric" placeholder="No limit"
+                       aria-describedby="form-max-responses-help form-max-responses-error">
+                <p class="help" id="form-max-responses-help">1–10 000. Leave empty for unlimited responses.</p>
+                <p class="field-error" id="form-max-responses-error"></p>
+            </div>
+
+            <div class="section-head">
+                <h2>Questions</h2>
+                <p class="help">1–20 questions. Questions can't be edited after the form is created.</p>
+            </div>
+
+            <div id="questions" class="question-list"></div>
+
+            <div class="row">
+                <button type="button" id="add-question" class="button button-secondary">Add question</button>
+                <p class="help" id="question-count"></p>
+            </div>
+
+            <p id="builder-status" class="error-region" role="status" aria-live="polite"></p>
+
+            <div class="actions">
+                <button type="submit" id="create-form" class="button">Create form</button>
+                <p class="help">You'll get a public link and a private admin link.</p>
+            </div>
+        </form>
+
+        <section id="result" class="card result" hidden aria-labelledby="result-title">
+            <h2 id="result-title" tabindex="-1">Form created</h2>
+            <p>Share the public link with respondents. Keep the admin link to yourself.</p>
+
+            <div class="link-block">
+                <label for="public-link">Public link — give this to respondents</label>
+                <div class="link-row">
+                    <input id="public-link" type="text" readonly>
+                    <button type="button" id="copy-public" class="button button-secondary">Copy</button>
+                </div>
+            </div>
+
+            <div class="link-block">
+                <label for="admin-link">Admin link — this is the only way back in</label>
+                <div class="link-row">
+                    <input id="admin-link" type="text" readonly>
+                    <button type="button" id="copy-admin" class="button button-secondary">Copy</button>
+                </div>
+                <p class="warning">Save this admin link now. It is the only way to read responses — if you lose it, the form is gone for good. There is no account and no recovery flow.</p>
+            </div>
+
+            <p class="help" id="result-status" role="status" aria-live="polite"></p>
+        </section>
+    </main>
+
+    <script type="module" src="js/builder.js"></script>
+</body>
+</html>

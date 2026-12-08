@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Feedback form</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="wrap">
+            <p class="eyebrow">Anonymous feedback</p>
+            <h1 id="page-title">Feedback form</h1>
+            <p id="page-description" class="lede" hidden></p>
+        </div>
+    </header>
+
+    <main id="main" class="wrap">
+        <div id="loading" class="card state" role="status" aria-live="polite">
+            <p>Loading the form…</p>
+            <p id="loading-note" class="help" hidden></p>
+        </div>
+
+        <section id="fatal" class="card state" hidden role="alert" aria-labelledby="fatal-title">
+            <h2 id="fatal-title">Couldn't open this form</h2>
+            <p id="fatal-message"></p>
+            <button type="button" id="fatal-retry" class="button button-secondary" hidden>Try again</button>
+        </section>
+
+        <section id="form-card" class="card" hidden aria-labelledby="page-title">
+            <p id="form-closed-note" class="notice notice-warning" hidden>
+                This form is closed and no longer accepting responses.
+            </p>
+
+            <form id="response-form" novalidate>
+                <div id="questions"></div>
+
+                <p class="notice">
+                    Don't include names or details you don't want public — the creator can read every word, and text can identify you.
+                </p>
+                <p class="help">One response per browser. This guard is best-effort: clearing your browser storage allows another submission.</p>
+
+                <p id="submit-status" class="error-region" role="status" aria-live="polite"></p>
+
+                <div class="actions">
+                    <button type="submit" id="submit-response" class="button">Send response</button>
+                    <p class="help">No account, no name, no email.</p>
+                </div>
+            </form>
+        </section>
+
+        <section id="done" class="card state" hidden tabindex="-1" aria-labelledby="done-title">
+            <h2 id="done-title">Thanks — your response was sent</h2>
+            <p>It was stored anonymously. There is no way to edit or delete it afterwards.</p>
+        </section>
+    </main>
+
+    <script type="module" src="js/respondent.js"></script>
+</body>
+</html>
